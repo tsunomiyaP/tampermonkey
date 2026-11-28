@@ -86,13 +86,13 @@
     // 動画
     'ytd-watch-flexy :is(div[id="panels" i], div[id="related" i], div[id="contents" i], div[id="items" i]) > :is(ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-ads" i], div[id="player-ads" i], ytd-ad-slot-renderer, ytd-compact-video-renderer, yt-lockup-view-model:has(a[href*="/shorts/" i]), yt-lockup-view-model:has(a[href*="&start_radio=" i]), yt-lockup-view-model:has(a[href*="&list=" i]))',
     'ytd-watch-flexy :is(div#full-bleed-container:not(:has(div#player-container)), div[class="html5-endscreen ytp-player-content videowall-endscreen" i], div[class*="ytp-ce-element" i], div[class="ytp-endscreen-content" i], div.ytp-fullscreen-grid)',
-    // 検索
+    /* 検索 */
     'ytd-search :is(ytd-ad-slot-renderer, ytd-channel-renderer, grid-shelf-view-model, ytd-video-renderer:has([title*="#shorts" i]), ytd-shelf-renderer, ytd-video-renderer:has(a[href*="/shorts/" i]), ytd-video-renderer:has(a[href*="&start_radio=" i]), ytd-video-renderer:has(a[href*="&list=" i]), ytd-horizontal-card-list-renderer)',
-    // チャンネル
+    /* チャンネル */
     '[page-subtype="channels" i] :is(ytd-item-section-renderer:has(ytd-channel-video-player-renderer), ytd-item-section-renderer:has(ytd-channel-featured-content-renderer), ytd-item-section-renderer:has([title*="#shorts" i]), ytd-item-section-renderer:has(a[href*="/shorts/" i]), ytd-item-section-renderer:has(a[href*="&start_radio=" i]))',
     'ytd-guide-section-renderer > div#items.ytd-guide-section-renderer > ytd-guide-entry-renderer > a#endpoint[title="ショート" i]',
     'ytd-mini-guide-renderer > div#items.ytd-mini-guide-renderer > ytd-mini-guide-entry-renderer > a#endpoint[title="ショート" i]',
-    // サイドバー
+    /* サイドバー */
     'ytd-guide-renderer > div#sections > ytd-guide-section-renderer > div#items > ytd-guide-entry-renderer > a[title="ショート" i]',
     'ytd-guide-renderer > div#sections > ytd-guide-section-renderer:nth-child(n+3)',
     'ytd-guide-renderer > div#footer',
@@ -116,14 +116,14 @@
     '[page-subtype="subscriptions" i] div#primary > ytd-rich-grid-renderer > div#contents > *:is(' + itemremover + ')',
     'ytd-watch-flexy div#related div#items > *:is(' + itemremover + ')',
     '[page-subtype="channels" i] div#primary > ytd-rich-grid-renderer > div#contents > *:is(' + itemremover + ')',
-    'ytd-search div#primary > ytd-section-list-renderer > div#contents > *:is(' + itemremover + ')',
+    'ytd-search div#primary > ytd-section-list-renderer > div#contents > :is(:not(:has(ytd-item-section-renderer > div#contents)), :has(ytd-item-section-renderer > div#contents) ytd-item-section-renderer > div#contents) > *:is(' + itemremover + ')',
 
     // mobile
     'div.tab-content[tab-identifier="FEwhat_to_watch" i] div.rich-grid-renderer-contents > *:is(' + itemremover + ')',
     'div.tab-content[tab-identifier="FEsubscriptions" i] > ytm-tab-renderer > * > :is(lazy-list, div.rich-grid-renderer-contents) > *:is(' + itemremover + ')',
     'div.related-items-container > ytm-item-section-renderer > lazy-list > *:is(' + itemremover + ')',
     'ytm-browse ytm-tab-renderer > ytm-rich-grid-renderer > div.rich-grid-renderer-contents > *:is(' + itemremover + ')',
-    'ytm-search > ytm-section-list-renderer > lazy-list > *:is(' + itemremover + ')',
+    'ytm-search > ytm-section-list-renderer > lazy-list :is(:not(:has(ytm-item-section-renderer > lazy-list)), :has(ytm-item-section-renderer > lazy-list) ytm-item-section-renderer > lazy-list) > *:is(' + itemremover + ')',
   ].join(',');
   appendStylusDom += morelinks + ' { display: none !important; } ';
   appendStylusDom += moredoms + ' { display: none !important; } ';
