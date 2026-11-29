@@ -116,14 +116,14 @@
     '[page-subtype="subscriptions" i] div#primary > ytd-rich-grid-renderer > div#contents > *:is(' + itemremover + ')',
     'ytd-watch-flexy div#related div#items > *:is(' + itemremover + ')',
     '[page-subtype="channels" i] div#primary > ytd-rich-grid-renderer > div#contents > *:is(' + itemremover + ')',
-    'ytd-search div#primary > ytd-section-list-renderer > div#contents > :is(:not(:has(ytd-item-section-renderer > div#contents)), :has(ytd-item-section-renderer > div#contents) ytd-item-section-renderer > div#contents) > *:is(' + itemremover + ')',
+    'ytd-search div#primary > ytd-section-list-renderer > div#contents:is(:not(:has(ytd-item-section-renderer > div#contents)), :has(ytd-item-section-renderer > div#contents) ytd-item-section-renderer > div#contents) > *:is(' + itemremover + ')',
 
     // mobile
     'div.tab-content[tab-identifier="FEwhat_to_watch" i] div.rich-grid-renderer-contents > *:is(' + itemremover + ')',
     'div.tab-content[tab-identifier="FEsubscriptions" i] > ytm-tab-renderer > * > :is(lazy-list, div.rich-grid-renderer-contents) > *:is(' + itemremover + ')',
     'div.related-items-container > ytm-item-section-renderer > lazy-list > *:is(' + itemremover + ')',
     'ytm-browse ytm-tab-renderer > ytm-rich-grid-renderer > div.rich-grid-renderer-contents > *:is(' + itemremover + ')',
-    'ytm-search > ytm-section-list-renderer > lazy-list :is(:not(:has(ytm-item-section-renderer > lazy-list)), :has(ytm-item-section-renderer > lazy-list) ytm-item-section-renderer > lazy-list) > *:is(' + itemremover + ')',
+    'ytm-search > ytm-section-list-renderer > lazy-list:is(:not(:has(ytm-item-section-renderer > lazy-list)), :has(ytm-item-section-renderer > lazy-list) ytm-item-section-renderer > lazy-list) > *:is(' + itemremover + ')',
   ].join(',');
   appendStylusDom += morelinks + ' { display: none !important; } ';
   appendStylusDom += moredoms + ' { display: none !important; } ';
