@@ -29,7 +29,7 @@
   const regStatus = '/status/';
   const abc = JSON.parse(window.sessionStorage.getItem('ABC')) || null;
   // 可変数
-  let twMutationManager, newest = false, countRepX = 0;
+  let twMutationManager, newest = false;
   let oldUrl = '';
   let label = ''; // 現在のタブ
   // ==========================================================
@@ -252,7 +252,7 @@
       // ボタン内の数値テキスト要素を取得（通常は span 内に格納される）
       const countSpan = replyBtn.querySelector('[data-testid="app-text-transition-container"] span, span');
       const rawText = countSpan ? countSpan.textContent.trim() : '';
-      const count = parseCountText(rawText);
+      const count = parseInt(rawText, 10);
 
       // 投稿のURL（取得できる場合）
       const timeLink = article.querySelector('a[href*="/status/"] time')?.closest('a');
