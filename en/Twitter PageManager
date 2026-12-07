@@ -260,7 +260,7 @@
 
       results.push({
         index,
-        replyCount: count,       // 数値化された返信数
+        replyCount: count, // 数値化された返信数
         rawText: rawText || '0', // 画面上の生テキスト
         url
       });
