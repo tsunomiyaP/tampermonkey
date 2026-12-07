@@ -97,7 +97,6 @@
   // tweet hide
   appendStylus += 'div[data-testid="cellInnerDiv" i].removeItem { display: none !important; } ';
   appendStylus += 'div[data-testid="cellInnerDiv" i]:has(span[data-testid="socialContext" i]) { display: none !important; } ';
-  appendStylus += 'section[aria-labelledby^="accessible-list-" i] > div[aria-label*="会話" i] div[data-testid="cellInnerDiv" i]:not(.conversationX):not(.subTreeLinesX) { display: none !important; } ';
 
   const stylusElem = document.createElement('style');
   stylusElem.id = 'stylusElemPage';
@@ -239,76 +238,44 @@
     }
   };
   const waitTimelines = async (status, cssStylus, addClassName) => {
-    let attempts = 0;
-    const maxAttempts = 100; // 最大10秒程度待つ
-    let len = parseInt(countRepX, 10); // 10進数変換
-    let cnt = 0;
-
-    // 初期取得
-    //const timelines = document.querySelectorAll('div[aria-label^="タイムライン"] > div');
-    let subtree = document.querySelectorAll(cssStylus);
-
-    while (attempts < maxAttempts) {
-      if (status === 'repline') {
-        if (len <= subtree.length) {
-          console.log('tweet 会話 > ', len, subtree);
-          for await (const x of subtree) {
-            if (len < cnt) {
-              break;
-            }
-            x.classList.add(addClassName);
-            await new Promise(resolve => setTimeout(resolve, 500));
-            cnt++;
-          }
-          const subtreeRep = Array.from(subtree)
-            .filter(el => !el.classList.contains(addClassName)) // addClassName を持っていないものを抽出
-            .forEach(el => {
-              el.classList.add(xitemRem); // 返信要素ではないので削除クラス を付与
-            });
-          return subtreeRep;
-        }
-      } else {
-        if (0 < subtree.length) {
-          for await (const x of subtree) {
-            x.classList.add(addClassName);
-            await new Promise(resolve => setTimeout(resolve, 500));
-          }
-          return subtree;
-        }
-      }
-      // DOMから取得してみる
-      subtree = document.querySelectorAll(cssStylus);
-      attempts++;
-      await new Promise(resolve => setTimeout(resolve, 100));
-    }
   };
-  const tweetMoreLines = async (e) => {
-    if (new RegExp(regStatus, 'gis').test(e.detail.path)) {
 
-      // 返信ランを最新順に変更
-      await waitSwToggleState();
-      const showMoreLine = await waitQuerySelector(twPost + ' > div');
+  // 画面上の全ツイート（article）から返信数を抽出
+  function extractReplyCounts() {
+    const articles = document.querySelectorAll('article[data-testid="tweet"]');
+    const results = [];
 
-      // 親要素取得
-      await waitQuerySelector(twColumns);
-      const timelineParent = showMoreLine.querySelector(twColumns);
-      const conversation = timelineParent;
-      conversation.classList.add('conversationX');
+    articles.forEach((article, index) => {
+      const replyBtn = article.querySelector('button[data-testid="reply"]');
+      if (!replyBtn) return;
 
-      const counterTxt = 'button[data-testid="reply" i] span[data-testid="app-text-transition-container" i]';
-      countRepX = isNuN(conversation.querySelector(counterTxt)) ? 0 : conversation.querySelector(counterTxt).textContent;
-    }
-  };
+      // ボタン内の数値テキスト要素を取得（通常は span 内に格納される）
+      const countSpan = replyBtn.querySelector('[data-testid="app-text-transition-container"] span, span');
+      const rawText = countSpan ? countSpan.textContent.trim() : '';
+      const count = parseCountText(rawText);
+
+      // 投稿のURL（取得できる場合）
+      const timeLink = article.querySelector('a[href*="/status/"] time')?.closest('a');
+      const url = timeLink ? timeLink.href : null;
+
+      results.push({
+        index,
+        replyCount: count,   // 数値化された返信数
+        rawText: rawText || '0', // 画面上の生テキスト
+        url
+      });
+    });
+
+    return results;
+  }
+
   const removeElements = async (e) => {
     await waitQuerySelector('div:has(> ' + twColumns + ')');
     let timelineItems = null;
     if (new RegExp(regStatus, 'gis').test(e.detail.path)) {
-      // 会話の場合、読み込みは会話内のみでよい
-      const cssStylus = twPost + ' > div:has(> ' + twColumns + ':not(.' + xitemDom + ')) ' + twColumns + ':not(.conversationX)';
-      timelineItems = await waitTimelines('repline', cssStylus, 'subTreeLinesX');
+      timelineItems = extractReplyCounts();
     } else {
-      const cssStylus = twColumns + ':not(.' + xitemDom + ')';
-      timelineItems = await waitTimelines('newpost', cssStylus, 'twTreeLineX');
+      timelineItems = document.querySelectorAll(twColumns);
     }
     console.log('tweet item length > ', timelineItems.length);
 
@@ -335,12 +302,6 @@
     }
   };
   const twPath = async (e, nodeMain) => {
-
-    // 返信ツイート状況リセット
-    const tweets = document.querySelectorAll(twColumns);
-    for (const item of tweets) {
-      item.classList.remove(xitemDom, 'twTreeLineX', 'conversationX', 'subTreeLinesX');
-    }
     await new Promise(resolve => setTimeout(resolve, waitTime));
 
     // 現在のタブの状態変化が「最新」ではないことを格納
