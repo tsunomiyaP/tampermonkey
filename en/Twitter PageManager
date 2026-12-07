@@ -203,70 +203,10 @@
     return false;
   };
 
-  // 返信欄の表示件数を「元ポストの返信数」までに制限
-  function getMainPostReplyCount(articles) {
-    if (articles.length === 0) return 0;
-
-    // 現在のURL（/status/<id>）に一致する投稿を優先して元ポストとみなす
-    const statusMatch = location.pathname.match(/\/status\/(\d+)/);
-    const targetId = statusMatch ? statusMatch[1] : null;
-
-    let mainArticle = articles[0];
-    if (targetId) {
-      const matched = articles.find((art) =>
-        art.querySelector(`a[href*="/status/${targetId}"]`)
-      );
-      if (matched) mainArticle = matched;
-    }
-
-    const replyBtn = mainArticle.querySelector('button[data-testid="reply" i]');
-    if (!replyBtn) return 0;
-
-    const countEl =
-      replyBtn.querySelector('[data-testid="app-text-transition-container" i] span') ||
-      replyBtn.querySelector('span');
-    return parseInt(countEl ? countEl.textContent : '0', 10); // 10進数変換
-  }
-  function syncRepliesDisplay() {
-    const articles = Array.from(document.querySelectorAll('article[data-testid="tweet" i]'));
-    if (articles.length === 0) return;
-
-    const mainReplyCount = getMainPostReplyCount(articles);
-    const statusMatch = location.pathname.match(/\/status\/(\d+)/);
-    const targetId = statusMatch ? statusMatch[1] : null;
-
-    let mainIndex = 0;
-    if (targetId) {
-      const idx = articles.findIndex((art) =>
-        art.querySelector(`a[href*="/status/${targetId}"]`)
-      );
-      if (idx !== -1) mainIndex = idx;
-    }
-
-    // 元ポストより後ろにある投稿を返信欄の候補とする
-    const replyCandidates = articles.slice(mainIndex + 1);
-    let shownReplies = 0;
-    let hiddenReplies = 0;
-
-    replyCandidates.forEach((article) => {
-      const cell = article.closest('div[data-testid="cellInnerDiv" i]') || article;
-
-      if (shownReplies < mainReplyCount) {
-        cell.style.display = '';
-        shownReplies++;
-      } else {
-        cell.style.display = 'none';
-        hiddenReplies++;
-      }
-    });
-  }
-
   const removeElements = async (e) => {
     await waitQuerySelector('div:has(> ' + twColumns + ')');
     let timelineItems = null;
     if (new RegExp(regStatus, 'gis').test(e.detail.path)) {
-      syncRepliesDisplay();
-      await new Promise(resolve => setTimeout(resolve, waitTime));
       timelineItems = document.querySelectorAll(twColumns);
     } else {
       timelineItems = document.querySelectorAll(twColumns);
