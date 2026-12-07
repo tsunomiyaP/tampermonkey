@@ -242,30 +242,30 @@
 
   // 画面上の全ツイート（article）から返信数を抽出
   function extractReplyCounts() {
-    const articles = document.querySelectorAll('article[data-testid="tweet"]');
+    const articles = document.querySelectorAll('article[data-testid="tweet" i]');
     const results = [];
 
     articles.forEach((article, index) => {
-      const replyBtn = article.querySelector('button[data-testid="reply"]');
+      const replyBtn = article.querySelector('button[data-testid="reply" i]');
       if (!replyBtn) return;
 
       // ボタン内の数値テキスト要素を取得（通常は span 内に格納される）
-      const countSpan = replyBtn.querySelector('[data-testid="app-text-transition-container"] span, span');
+      const countSpan = replyBtn.querySelector('[data-testid="app-text-transition-container" i] span, span');
       const rawText = countSpan ? countSpan.textContent.trim() : '';
       const count = parseInt(rawText, 10);
 
       // 投稿のURL（取得できる場合）
-      const timeLink = article.querySelector('a[href*="/status/"] time')?.closest('a');
+      const timeLink = article.querySelector('a[href*="/status/" i] time')?.closest('a');
       const url = timeLink ? timeLink.href : null;
 
       results.push({
         index,
-        replyCount: count,   // 数値化された返信数
+        replyCount: count,       // 数値化された返信数
         rawText: rawText || '0', // 画面上の生テキスト
         url
       });
     });
-
+    console.log('tw reply', results);
     return results;
   }
 
@@ -306,13 +306,11 @@
 
     // 現在のタブの状態変化が「最新」ではないことを格納
     newest = false;
-    await tweetMoreLines(e);
     await removeElements(e);
 
     // Mutation Observer
     const config = { 'attributes': false, 'childList': true, 'subtree': true };
     twMutationManager = new MutationObserver(async () => {
-      await tweetMoreLines(e);
       await removeElements(e);
     });
     twMutationManager.observe(nodeMain, config);
