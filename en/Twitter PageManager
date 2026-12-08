@@ -204,12 +204,11 @@
   };
 
   const removeElements = async (e) => {
-    await waitQuerySelector('div:has(> ' + twColumns + ')');
     let timelineItems = null;
     if (new RegExp(regStatus, 'gis').test(e.detail.path)) {
-      timelineItems = document.querySelectorAll(twColumns);
+      timelineItems = document.querySelectorAll(twColumns + ':not(.stayofItem)');
     } else {
-      timelineItems = document.querySelectorAll(twColumns);
+      timelineItems = document.querySelectorAll(twColumns + ':not(.stayofItem)'); 
     }
     console.log('tweet item length > ', timelineItems.length);
 
