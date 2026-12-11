@@ -71,6 +71,8 @@
     'div[role="dialog" i] div:has(> a[href$="/i/connect_people" i])',
     'nav[role="navigation" i] > a[href*="/i/calls" i]',
     'div[role="dialog" i] div:has(> a[href*="/i/calls" i])',
+    'nav[role="navigation" i] > a[href*="/compose/articles" i]',
+    'div[role="dialog" i] div:has(> a[href*="/compose/articles" i])',
 
     'div[role="menu" i] div[data-testid="Dropdown" i] a[href$="/i/premium_sign_up" i]',
     'div[role="dialog" i] div:has(> a[href$="/i/premium_sign_up" i])',
