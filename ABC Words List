@@ -259,7 +259,7 @@
       'ZETA(\\s)*DIVISION|(@)*zetadivision',
       'REJECT|(@)*RC_REJECT',
       'Good(\\s)*8(\\s)*Squad|(@)*good8squad',
-      'eスポーツ|(プロ)*(FPS|格(闘)*)*ゲーマー|インフルエンサー|ストリーマー',
+      'e(スポーツ|sports)|(プロ)*(FPS|格(闘)*)*ゲーマー|インフルエンサー|ストリーマー',
       'monsterz(\\s)*mate|モンスターズメイト|mzm_kosaka',
       'ぶいすぽ|vspo',
 
