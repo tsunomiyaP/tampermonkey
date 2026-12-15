@@ -170,9 +170,12 @@
     let flg = false;
 
     // channel Name
-    const ownerA = 'div#owner > ytd-video-owner-renderer div#upload-info :is(ytd-channel-name#channel-name div#text-container a, yt-attributed-string span[class])'; // PC
-    // channel ID [@xxx]形式
-    const ownerB = 'ytm-slim-video-metadata-section-renderer > ytm-slim-video-action-bar-renderer > div.slim-video-action-bar-actions > a'; // mobile
+    const owner = [
+      // PC
+      'div#owner > ytd-video-owner-renderer div#upload-info :is(ytd-channel-name#channel-name div#text-container a, yt-attributed-string span[class])',
+      // channel ID [@xxx]形式
+      'ytm-slim-video-metadata-section-renderer div.ytVideoMetadataViewModelContent > div.ytVideoMetadataViewModelSubtitleContainer > yt-video-subtitle-view-model > span.ytVideoSubtitleViewModelSubtitleContent > span:first-child'
+    ].flat().join(', ');
 
     const ytMetaU = [ // username
       // pc
@@ -201,19 +204,20 @@
 
     if (isDevice) { // pc
       if (new RegExp(regWatch, 'gis').test(detail.path)) { // 動画エリア
-        await waitQuerySelector(ownerA + ', ' + ownerB);
+        await waitQuerySelector(owner);
+
         let user = '';
         let ytChannel = '';
+        const channel = document.querySelector(owner);
+        user = channel.textContent;
+
         // pc 動画
         mode.pc.ytTitle = isNuN(item.querySelector(ytMetaT)) ? '' : item.querySelector(ytMetaT).textContent;
         mode.pc.userNam = isNuN(item.querySelector(ytMetaU)) ? '' : item.querySelector(ytMetaU).textContent;
         mode.pc.userChN = isNuN(item.querySelector(ytMetaC)) ? '' : item.querySelector(ytMetaC).href;
         ytChannel = mode.pc.userNam;
 
-        const channel = document.querySelector(ownerA);
-        user = channel.textContent;
         if (user !== ytChannel) { item.classList.add('own_ch_NuN'); }
-
       } else if (new RegExp(regChannel, 'gis').test(detail.path)) { // チャンネルエリア
         // pc 動画
         mode.pc.ytTitle = isNuN(item.querySelector(ytMetaT)) ? '' : item.querySelector(ytMetaT).textContent;
@@ -232,19 +236,22 @@
       }
     } else { // mobile : sp
       if (new RegExp(regWatch, 'gis').test(detail.path)) { // 動画エリア
-        await waitQuerySelector(ownerA + ', ' + ownerB);
+        await waitQuerySelector(owner);
+
         let user = '';
         let ytChannel = '';
+        const channel = document.querySelector(owner);
+        user = channel.textContent;
+
         // mobile
         mode.sp.ytTitle = isNuN(item.querySelector(ytMetaT)) ? '' : item.querySelector(ytMetaT).textContent;
         mode.sp.userNam = isNuN(item.querySelector(ytMetaU)) ? '' : item.querySelector(ytMetaU).textContent;
         mode.sp.userChN = isNuN(item.querySelector(ytMetaC)) ? '' : item.querySelector(ytMetaC).href;
-        ytChannel = mode.sp.userChN;
+        const atIndex = mode.sp.userChN.indexOf("@");
+        ytChannel = mode.sp.userChN.slice(atIndex);
 
-        const channel = document.querySelector(ownerB);
-        user = channel.href;
+        console.log('user : ', user, 'channel : ', ytChannel);
         if (user !== ytChannel) { item.classList.add('own_ch_NuN'); }
-
       } else if (new RegExp(regChannel, 'gis').test(detail.path)) { // チャンネルエリア
         // mobile
         mode.sp.ytTitle = isNuN(item.querySelector(ytMetaT)) ? '' : item.querySelector(ytMetaT).textContent;
