@@ -247,7 +247,7 @@
         mode.sp.ytTitle = isNuN(item.querySelector(ytMetaT)) ? '' : item.querySelector(ytMetaT).textContent;
         mode.sp.userNam = isNuN(item.querySelector(ytMetaU)) ? '' : item.querySelector(ytMetaU).textContent;
         mode.sp.userChN = isNuN(item.querySelector(ytMetaC)) ? '' : item.querySelector(ytMetaC).href;
-        const atIndex = mode.sp.userChN.indexOf("@");
+        const atIndex = mode.sp.userChN.indexOf('@');
         ytChannel = mode.sp.userChN.slice(atIndex);
 
         console.log('user : ', user, 'channel : ', ytChannel);
