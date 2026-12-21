@@ -39,7 +39,7 @@
   const regChannel = '^/@.+|^/channel/.+|^/c/.+|^/user/.+|^/u/.+';
   const abc = JSON.parse(window.sessionStorage.getItem('ABC')) || null;
   // 可変数
-  let oldUrl = '';
+  let oldUrl = '', observerYT = null;
   // ==========================================================
   // 静的style適用エリア
   const isDevice = 'www.youtube.com' === location.host ? true : false;
@@ -421,30 +421,32 @@
       await waitQuerySelector(manager);
 
       // 初期処理
-      const config = { 'subtree': true, 'childList': true, 'attributes': false, 'characterData': false };
       const ytAreas = itemsArray.filter((yt) => e.detail.host === yt.device && new RegExp(yt.path, 'gis').test(e.detail.path));
       if (0 === ytAreas.length) { return false; }
       const ytArea = ytAreas[0];
-
-      await waitQuerySelector(ytArea.area);
+      const area = await waitQuerySelector(ytArea.area);
       await ytMovieShowCase(ytArea.area, e.detail);
 
-      const observer = new MutationObserver(() => {
-        setTimeout(async () => { // 遅延
-          observer.disconnect();
+      // YouTubeのSPA画面遷移完了イベントで実行
+      document.addEventListener('yt-navigate-finish', async () => {
+        await new Promise(resolve => setTimeout(resolve, waitTime));
+
+        console.log('observer stop ...', area);
+        if (!isNuN(observerYT)) { observerYT.disconnect(); }
+        let itemYT = '.target';
+        for await (const el of document.querySelectorAll(itemYT)) { el.classList.add('minScale'); }
+
+        observerYT = new MutationObserver(async () => {
           await waitQuerySelector(ytArea.area);
           await ytMovieShowCase(ytArea.area, e.detail);
-          console.log('yt next up movie list ... mutation index search');
-          observer.observe(document.querySelector(ytArea.area), config);
-        }, 5000);
+        });
+        observerYT.observe(area, { childList: true, subtree: true });
       });
-      observer.observe(document.querySelector(ytArea.area), config);
 
       document.addEventListener('click', async (e) => {
         if (e.target.classList.contains('target')) {
-          let itemArea = '.target';
-          // Array.from(items).forEach((el) => el.classList.add('minScale'));
-          for await (const el of document.querySelectorAll(itemArea)) { el.classList.add('minScale'); }
+          let itemYT = '.target';
+          for await (const el of document.querySelectorAll(itemYT)) { el.classList.add('minScale'); }
           e.target.classList.remove('minScale');
         }
       });
