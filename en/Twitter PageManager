@@ -25,7 +25,7 @@
   const xitemDom = 'stayofItem';
   const xitemRem = 'removeItem';
   const remReTweet = 'span[data-testid="socialContext" i]';
-  const remAd = 'div[class="css-g5y9jx r-zl2h9q" i] div[class="css-g5y9jx r-1kkk96v" i] span[class="css-1jxf684 r-bcqeeo r-1ttztb7 r-qvutc0 r-1tl8opc" i]';
+  const remAd = 'div[data-testid="tweet" i] > div > div > div > div > div[class="css-g5y9jx r-zl2h9q" i] *[dir="ltr" i] > span, div[data-testid="tweet" i] *[dir="ltr" i]';
   const regStatus = '/status/';
   const abc = JSON.parse(window.sessionStorage.getItem('ABC')) || null;
   // 可変数
@@ -38,6 +38,7 @@
   /* gradient stylus :意味あるかは不明 */
   appendStylus += '* { filter: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; } ';
   appendStylus += '* { box-shadow: none !important; text-shadow: none !important; transition-duration: 0.5s !important; animation-duration: 0.5s !important; } ';
+  appendStylus += 'article[data-testid="tweet" i] { content-visibility: auto !important; } ';
   appendStylus += 'div[data-testid="cellInnerDiv" i] .r-1867qdf { border-radius: 0px !important; } ';
   appendStylus += 'form[aria-label="検索" i] > div > div.r-sdzlij { border-bottom-left-radius: 0px !important; border-bottom-right-radius: 0px !important; border-top-left-radius: 0px !important; border-top-right-radius: 0px !important; } ';
 
@@ -222,7 +223,8 @@
       // もっと見るクリック
       isNuN(tweet.querySelector('button[data-testid="tweet-text-show-more-link" i]')) ? '' : tweet.querySelector('button[data-testid="tweet-text-show-more-link" i]').click();
       // 広告
-      isNuN(tweet.querySelector(remAd)) ? '' : tweet.querySelector(remAd).textContent !== '広告' ? '' : tweet.classList.add(xitemRem);
+      const regAdWord = new RegExp('広告', 'gis');
+      if (regAdWord.test(tweet.querySelector(remAd).textContent)) { tweet.classList.add(xitemRem); }
 
       if (!tweet.classList.contains(xitemRem)) {
         const words = isNuN(abc) ? [] : abc.hideword;
