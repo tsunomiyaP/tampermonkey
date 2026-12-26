@@ -25,7 +25,7 @@
   const xitemDom = 'stayofItem';
   const xitemRem = 'removeItem';
   const remReTweet = 'span[data-testid="socialContext" i]';
-  const remAd = 'div[data-testid="tweet" i] > div > div > div > div > div[class="css-g5y9jx r-zl2h9q" i] *[dir="ltr" i] > span, div[data-testid="tweet" i] *[dir="ltr" i]';
+  const remAd = 'div[data-testid="tweet" i] div[class="css-g5y9jx r-zl2h9q" i] *[dir="ltr" i] > span, div[data-testid="tweet" i] div[data-testid*="card" i] *[dir="ltr" i]';
   const regStatus = '/status/';
   const abc = JSON.parse(window.sessionStorage.getItem('ABC')) || null;
   // 可変数
