@@ -35,9 +35,11 @@
   // ==========================================================
   // stylus: beforebegin, afterbegin, beforeend, afterend
   let appendStylus = '';
-  /* gradient stylus :意味あるかは不明 */
-  appendStylus += '* { filter: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; } ';
   appendStylus += '*, *::before, *::after { box-shadow: none !important; text-shadow: none !important; transition-duration: 0.01s !important; animation-duration: 0.01s !important; } ';
+  appendStylus += 'header[role="banner" i], [role="dialog" i], [data-testid="TopNavBar" i], [aria-modal="true" i] { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; } ';
+  appendStylus += '[role="button" i], a, [data-testid="tweet" i] { transition-property: none !important; } ';
+  appendStylus += '[role="dialog" i], [role="menu" i], [role="listbox" i] { box-shadow: none !important; } ';
+
   appendStylus += 'article[data-testid="tweet" i] { content-visibility: auto !important; } ';
   appendStylus += 'div[data-testid="cellInnerDiv" i] .r-1867qdf { border-radius: 0px !important; } ';
   appendStylus += 'form[aria-label="検索" i] > div > div.r-sdzlij { border-bottom-left-radius: 0px !important; border-bottom-right-radius: 0px !important; border-top-left-radius: 0px !important; border-top-right-radius: 0px !important; } ';
@@ -47,7 +49,7 @@
   appendStylus += 'div[data-testid="cellInnerDiv" i] div:has(> div[data-testid="Tweet-User-Avatar" i]) { display: none !important; transition-duration: 0s !important; animation-duration: 0s !important; } ';
 
   appendStylus += 'img[src*="twimg.com/emoji" i] { display: none !important; } ';
-  appendStylus += 'div[data-testid="cellInnerDiv" i]:has(:is([data-testid="placementTracking" i] , div[data-testid="tweet" i] div[data-testid="card.spineClickTarget" i] a[href*="campaign" i])) { display: none !important; } ';
+  appendStylus += 'div[data-testid="cellInnerDiv" i]:has(article div[data-testid="User-Name" i] + div svg + div button[data-testid="caret" i]), div[data-testid="cellInnerDiv" i]:has(article a[href*="twclid=" i]) { display: none !important; } ';
   appendStylus += 'a[href*="/grok.com/" i], div[data-testid="GrokDrawer" i], button[aria-label*="Grok" i], aside[aria-label="Grok" i], aside[aria-label*="Premium" i], button[aria-label="プロフィールの要約" i], button[aria-label="チャット" i] { display: none !important; } ';
   // menu item status 最新
   appendStylus += 'div[role="group" i] div[role="menu" i]:has(div[data-testid="Dropdown" i] > div > div[class="css-146c3p1 r-bcqeeo r-1ttztb7 r-qvutc0 r-1tl8opc r-a023e6 r-rjixqe r-16dba41" i]) { display: none !important; } ';
@@ -222,12 +224,8 @@
     for await (const tweet of timelineItems) {
       tweet.classList.add(xitemDom);
       // もっと見るクリック
-      isNuN(tweet.querySelector('button[data-testid="tweet-text-show-more-link" i]')) ? '' : tweet.querySelector('button[data-testid="tweet-text-show-more-link" i]').click();
-      // 広告
-      const regAdWord = new RegExp('広告', 'gis');
-      if (tweet.querySelector(remAd)) {
-        if (regAdWord.test(tweet.querySelector(remAd).textContent)) { tweet.classList.add(xitemRem); }
-      }
+      // isNuN(tweet.querySelector('button[data-testid="tweet-text-show-more-link" i]')) ? '' : tweet.querySelector('button[data-testid="tweet-text-show-more-link" i]').click();
+
       if (!tweet.classList.contains(xitemRem)) {
         const words = isNuN(abc) ? [] : abc.hideword;
         // 非表示対象文字列
