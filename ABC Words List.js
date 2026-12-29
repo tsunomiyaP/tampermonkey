@@ -166,7 +166,8 @@
       '柊(\\s)*ツルギ|@HiiragiTsurugi',
       '渋谷(\\s)*ハル|渋ハル|@shibuyahal',
       'コーサカ|@monsterzmate',
-      'かみと|@kamitochannel',
+      'うるか|CR_uruca|@crazyraccoon',
+      'かみーと|kamitochannel|kamito_otaku',
       '天開(\\s)*司|天開塾|@tenkaitsukasa',
       '歌衣(\\s)*メイカ|メイカちゃんねる|@utaimeika',
 
@@ -203,8 +204,6 @@
       '布団ちゃん|@Futonchan',
       'ゆゆうた|@yuyuta',
       'みけねこ|潤羽るしあ|@(95rn16|mikenekoko)',
-      'うるか|CR_uruca|@crazyraccoon',
-      'かみーと|kamitochannel|kamito_otaku',
       'クイズノック|(@)*quizknock',
       'なつめさんち|俺ン家|@natsume_sanchi',
       'トラブルバスター|@torabasu',
