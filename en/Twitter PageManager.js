@@ -37,6 +37,8 @@
   let appendStylus = '';
   appendStylus += 'header[role="banner" i], [data-testid="TopNavBar" i], [role="dialog" i], [aria-modal="true" i], [role="menu" i], [role="listbox" i] { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; box-shadow: none !important; text-shadow: none !important; } ';
   appendStylus += '[data-testid="tweet" i], [role="button" i] { transition: none !important; animation: none !important; } ';
+  appendStylus += '[data-testid="tweet" i] { overflow-anchor: auto !important; } ';
+  appendStylus += '[data-testid="tweetPhoto" i], [data-testid="videoPlayer" i], [data-testid="card.wrapper" i] { max-height: 80vh !important; } ';
 
   appendStylus += 'article[data-testid="tweet" i] { content-visibility: auto !important; } ';
   appendStylus += 'div[data-testid="cellInnerDiv" i] .r-1867qdf { border-radius: 0px !important; } ';
