@@ -167,7 +167,7 @@
       '渋谷(\\s)*ハル|渋ハル|@shibuyahal',
       'コーサカ|@monsterzmate',
       'うるか|CR_uruca|@crazyraccoon',
-      'かみーと|kamitochannel|kamito_otaku',
+      'かみ(ー)*と|kamitochannel|kamito_otaku',
       '天開(\\s)*司|天開塾|@tenkaitsukasa',
       '歌衣(\\s)*メイカ|メイカちゃんねる|@utaimeika',
 
