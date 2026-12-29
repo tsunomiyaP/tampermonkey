@@ -40,7 +40,6 @@
   appendStylus += '[data-testid="tweet" i] { overflow-anchor: auto !important; transform: translateZ(0) !important; } ';
   appendStylus += '[data-testid="tweetPhoto" i], [data-testid="tweetPhoto" i] img, [data-testid="videoPlayer" i], [data-testid="card.wrapper" i] { max-height: 80vh !important; } ';
 
-  appendStylus += 'article[data-testid="tweet" i] { content-visibility: auto !important; } ';
   appendStylus += 'div[data-testid="cellInnerDiv" i] .r-1867qdf { border-radius: 0px !important; } ';
   appendStylus += 'form[aria-label="検索" i] > div > div.r-sdzlij { border-bottom-left-radius: 0px !important; border-bottom-right-radius: 0px !important; border-top-left-radius: 0px !important; border-top-right-radius: 0px !important; } ';
 
