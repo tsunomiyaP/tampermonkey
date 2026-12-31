@@ -172,7 +172,7 @@
       'ヒカキン|hikakin|セイキン|seikin|masuoTV',
       '東海オンエア|ロードシルク|@tokaionair',
       'フィッシャーズ|@fischers',
-      'ヒカル|kinnpatuhikaru|@hikaruYouTube',
+      '^ヒカル|kinnpatuhikaru|@hikaruYouTube',
       'よしなま|@yoshinama0130',
       '赤髪のとも|ともさん|@akagaminotomo',
       'スカイピース|sky(\\s)*peace|@Skypeace',
@@ -205,6 +205,7 @@
       'トラブルバスター|@torabasu',
       'ぽんぽこ|ぽこピー|ピーナッツくん|@pokopea',
       '五月病(\\s)*マリオ|@(5_mario|5mario)',
+      '(令和|通販|)の虎|桑田龍征|林尚弘|細井龍|@reiwanotora',
 
       // プロゲーマーw streamer
       // CR
