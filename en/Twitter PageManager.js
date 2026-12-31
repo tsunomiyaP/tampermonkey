@@ -20,7 +20,7 @@
   const waitTime = 1000;
   const twMain = 'main';
   const twColumns = ':is([data-testid="tweet" i], li[data-key^="tweet-" i], div[data-testid="cellInnerDiv" i])';
-  const twAdWords = ['からの広告'];
+  const twAdWords = ['からの広告'].join(',');
   const xitemDom = 'stayofItem';
   const xitemRem = 'removeItem';
   const regStatus = '/status/';
@@ -160,13 +160,26 @@
     return false;
   };
 
-  const scheduleScan = () => {
+  const scheduleEverMore = () => {
+    // もっと見る さらに表示
     setTimeout(() => {
       const nodes = document.querySelectorAll('button[type="button" i]');
 
       for (const el of nodes) {
         if (!el) { continue; }
         if (el.textContent == 'さらに表示') { el.click(); }
+      }
+    }, 300);
+  };
+  const scheduleAdWords = () => {
+    // 広告
+    setTimeout(() => {
+      const regWord = new RegExp(twAdWords, 'gis');
+      const nodes = document.querySelectorAll(twColumns);
+
+      for (const el of nodes) {
+        if (!el) { continue; }
+        if (regWord.test(el.textContent)) { el.classList.add(xitemRem); break; }
       }
     }, 300);
   };
@@ -181,15 +194,6 @@
 
     for await (const tweet of timelineItems) {
       tweet.classList.add(xitemDom);
-
-      // 広告
-      for (const ad of twAdWords) {
-        const regWord = new RegExp(ad, 'gis');
-        if (regWord.test(tweet.textContent)) {
-          tweet.classList.add(xitemRem);
-          break;
-        }
-      }
 
       if (!tweet.classList.contains(xitemRem)) {
         const words = isNuN(abc) ? [] : abc.hideword;
@@ -209,15 +213,17 @@
   const twPath = async (e, nodeMain) => {
     await new Promise(resolve => setTimeout(resolve, waitTime));
     await removeElements(e);
-    // もっと見る さらに表示
-    scheduleScan();
+
+    scheduleEverMore();
+    scheduleAdWords();
 
     // Mutation Observer
     const config = { 'attributes': false, 'childList': true, 'subtree': true };
     twMutationManager = new MutationObserver(async () => {
       await removeElements(e);
-      // もっと見る さらに表示
-      scheduleScan();
+
+      scheduleEverMore();
+      scheduleAdWords();
     });
     twMutationManager.observe(nodeMain, config);
   };
