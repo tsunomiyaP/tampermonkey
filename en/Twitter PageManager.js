@@ -38,8 +38,6 @@
 
   appendStylus += ':is(li[data-key^="tweet-" i], li[data-key^="tweet-" i] > div, article[data-testid="tweet" i], [data-testid="tweetPhoto" i], [data-testid="card.wrapper" i], form[role="search" i], form[role="search" i] > div, form[role="search" i] input, [role="search" i], [role="search" i] > div, [role="search" i] input) { border-radius: 0 !important; } ';
 
-  appendStylus += ':is(li[data-key^="tweet-" i], div[data-testid="cellInnerDiv" i]):has(:is(a[href*="twclid=" i], [data-testid="placementTracking" i])) { display: none !important; } ';
-
   appendStylus += ':is(a[href*="/grok.com/" i], a[href$="/i/grok" i], a[href$="/communities" i], a[href$="/i/premium_sign_up" i], a[href*="/i/verified-orgs" i], a[href*="business" i]:is(a, [role="menuitem" i]), a[href$="/jobs" i], a[href$="/i/jf/creators/studio" i], a[href$="/i/chat" i], a[href$="/i/monetization" i], a[href$="/i/connect_people" i], a[href*="/i/calls" i], a[href*="/compose/articles" i], a[href*="/i/spaces" i], a[href*="/spaces/" i], a[href*="ads.x.com/" i], [data-testid="GrokDrawer" i], [data-testid*="Space" i][role="menuitem" i], [aria-label*="スペース" i]:is(a, button, [role="menuitem" i]), [aria-label*="Space" i]:is(a, button, [role="menuitem" i]), [aria-label*="ビジネス" i]:is(a, button, [role="menuitem" i], div[role="menuitem" i]), [aria-label*="Business" i]:is(a, button, [role="menuitem" i], div[role="menuitem" i]), aside[aria-label="Grok" i], aside[aria-label*="Premium" i], img[src*="twimg.com/emoji" i]) { display: none !important; } ';
   /* ナビゲーションやダイアログ内で不要リンクを包む行・コンテナごと潰す場合 */
   appendStylus += ':is(nav[role="navigation" i], [role="menu" i], [role="dialog" i]):is(div:has(> a[href$="/i/grok" i]), div:has(> a[href$="/communities" i]), div:has(> a[href$="/i/premium_sign_up" i]), div:has(> a[href*="/i/verified-orgs" i]), div:has(> a[href*="business" i]), div:has(> a[href$="/jobs" i]), div:has(> a[href$="/i/jf/creators/studio" i]), div:has(> a[href$="/i/chat" i]), div:has(> a[href$="/i/monetization" i]), div:has(> a[href$="/i/connect_people" i]), div:has(> a[href*="/i/calls" i]), div:has(> a[href*="/compose/articles" i]), div:has(> a[href*="/i/spaces" i]), div:has(> a[href*="/spaces/" i]), div:has(> a[href*="ads.x.com/" i]), div:has(> :is(a, button, div)[role="menuitem" i][aria-label*="スペース" i]), div:has(> :is(a, button, div)[role="menuitem" i][aria-label*="ビジネス" i]), div:has(> :is(a, button, div)[role="menuitem" i][aria-label*="Business" i])) { height: 0 !important; min-height: 0 !important; max-height: 0 !important; overflow: hidden !important; padding-top: 0 !important; padding-bottom: 0 !important; margin-top: 0 !important; margin-bottom: 0 !important; border: none !important; visibility: hidden !important; } ';
@@ -50,7 +48,7 @@
 
   appendStylus += ':is(li[data-key^="tweet-" i], div[data-testid="cellInnerDiv" i]):has([data-testid="socialContext" i]) { height: 0 !important; min-height: 0 !important; max-height: 0 !important; overflow: hidden !important; padding-top: 0 !important; padding-bottom: 0 !important; margin-top: 0 !important; margin-bottom: 0 !important; border: none !important; visibility: hidden !important; } ';
 
-  appendStylus += 'li[data-key^="promoted-tweet-" i] { height: 0 !important; min-height: 0 !important; max-height: 0 !important; overflow: hidden !important; padding-top: 0 !important; padding-bottom: 0 !important; margin-top: 0 !important; margin-bottom: 0 !important; border: none !important; visibility: hidden !important; } ';
+  appendStylus += 'li[data-key^="promoted-tweet-" i], li[data-key^="tweetdetailrelatedtweets" i] { height: 0 !important; min-height: 0 !important; max-height: 0 !important; overflow: hidden !important; padding-top: 0 !important; padding-bottom: 0 !important; margin-top: 0 !important; margin-bottom: 0 !important; border: none !important; visibility: hidden !important; } ';
   /* AI generator end */
 
   /* tweet hide */
@@ -174,7 +172,7 @@
       tweet.classList.add(xitemDom);
 
       // もっと見る
-      const cssStylus = 'article > div > div > div > button';
+      const cssStylus = 'article > div > div > div > div > button';
       isNuN(tweet.querySelector(cssStylus)) ? '' : tweet.querySelector(cssStylus).textContent !== 'さらに表示' ? '' : tweet.querySelector(cssStylus).click();
 
       if (!tweet.classList.contains(xitemRem)) {
