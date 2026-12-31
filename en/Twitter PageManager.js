@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Twitter PageManager
 // @namespace    http://tampermonkey.net/
-// @version      6.0
+// @version      7.0
 // @description  try to take over the world!
 // @author       You
 // @match        https://x.com/*
@@ -20,6 +20,7 @@
   const waitTime = 1000;
   const twMain = 'main';
   const twColumns = ':is([data-testid="tweet" i], li[data-key^="tweet-" i], div[data-testid="cellInnerDiv" i])';
+  const twAdWords = ['からの広告'];
   const xitemDom = 'stayofItem';
   const xitemRem = 'removeItem';
   const regStatus = '/status/';
@@ -170,10 +171,21 @@
 
     for await (const tweet of timelineItems) {
       tweet.classList.add(xitemDom);
+      await new Promise(resolve => setTimeout(resolve, 1000));
+
+      // 広告
+      for (const ad of twAdWords) {
+        const regWord = new RegExp(ad, 'gis');
+        if (regWord.test(tweet.textContent)) {
+          tweet.classList.add(xitemRem);
+          break;
+        }
+      }
 
       // もっと見る
-      const cssStylus = 'article > div > div > div > div > button';
-      isNuN(tweet.querySelector(cssStylus)) ? '' : tweet.querySelector(cssStylus).textContent !== 'さらに表示' ? '' : tweet.querySelector(cssStylus).click();
+      const cssStylus = 'article div.text-body > button';
+      const post = tweet.querySelector(cssStylus);
+      isNuN(post) ? '' : post.click();
 
       if (!tweet.classList.contains(xitemRem)) {
         const words = isNuN(abc) ? [] : abc.hideword;
