@@ -35,7 +35,7 @@
   /* AI generator */
   appendStylus += ':is(header[role="banner" i], [data-testid="TopNavBar" i], [role="dialog" i], [aria-modal="true" i], [role="menu" i], [role="listbox" i]) { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; box-shadow: none !important; text-shadow: none !important; } ';
 
-  appendStylus += ':is([data-testid="tweet" i], li[data-key^="tweet-" i], div[data-testid="cellInnerDiv" i], [role="button" i], a[role="link" i]) { transition: none !important; transition-duration: 0s !important; animation: none !important; animation-duration: 0s !important; } ';
+  appendStylus += ':is(li[data-key^="tweet-" i], li[data-key^="tweet-" i] *, article[data-testid="tweet" i], article[data-testid="tweet" i] *, [data-testid="tweetPhoto" i], [data-testid="tweetPhoto" i] *, [data-testid="card.wrapper" i], [data-testid="card.wrapper" i] *, [data-testid="videoPlayer" i], [data-testid="videoPlayer" i] *, [data-testid="UserAvatar-Container-unknown" i], [data-testid*="UserAvatar" i], [data-testid*="UserAvatar" i] *, form[role="search" i], form[role="search" i] *, [role="search" i], [role="search" i] *, [data-testid="SearchBox_Search_Input" i], [role="dialog" i], [role="dialog" i] *, [role="menu" i], [role="menu" i] *, [role="button" i], button) { border-radius: 0 !important; border-top-left-radius: 0 !important; border-top-right-radius: 0 !important; border-bottom-left-radius: 0 !important; border-bottom-right-radius: 0 !important; } ';
 
   appendStylus += ':is(li[data-key^="tweet-" i], li[data-key^="tweet-" i] > div, article[data-testid="tweet" i], [data-testid="tweetPhoto" i], [data-testid="card.wrapper" i], form[role="search" i], form[role="search" i] > div, form[role="search" i] input, [role="search" i], [role="search" i] > div, [role="search" i] input) { border-radius: 0 !important; } ';
 
@@ -49,7 +49,7 @@
 
   appendStylus += ':is(li[data-key^="tweet-" i], div[data-testid="cellInnerDiv" i]):has([data-testid="socialContext" i]) { height: 0 !important; min-height: 0 !important; max-height: 0 !important; overflow: hidden !important; padding-top: 0 !important; padding-bottom: 0 !important; margin-top: 0 !important; margin-bottom: 0 !important; border: none !important; visibility: hidden !important; } ';
 
-  appendStylus += 'li[data-key^="promoted-tweet-" i], li[data-key^="tweetdetailrelatedtweets" i] { height: 0 !important; min-height: 0 !important; max-height: 0 !important; overflow: hidden !important; padding-top: 0 !important; padding-bottom: 0 !important; margin-top: 0 !important; margin-bottom: 0 !important; border: none !important; visibility: hidden !important; } ';
+  appendStylus += '  li[data-key^="promoted-tweet-" i], li[data-key^="tweetdetailrelatedtweets" i], div[data-media-upload-dropzone], div[data-slot="xds-dock-window" i]:has(> button[aria-label*="grok" i]), div[class*="@container" i] button[aria-label="このポストを説明する" i] { height: 0 !important; min-height: 0 !important; max-height: 0 !important; overflow: hidden !important; padding-top: 0 !important; padding-bottom: 0 !important; margin-top: 0 !important; margin-bottom: 0 !important; border: none !important; visibility: hidden !important; } ';
   /* AI generator end */
 
   /* tweet hide */
@@ -160,6 +160,16 @@
     return false;
   };
 
+  const scheduleScan = () => {
+    setTimeout(() => {
+      const nodes = document.querySelectorAll('button[type="button" i]');
+
+      for (const el of nodes) {
+        if (!el) { continue; }
+        if (el.textContent == 'さらに表示') { el.click(); }
+      }
+    }, 300);
+  };
   const removeElements = async (e) => {
     let timelineItems = null;
     if (new RegExp(regStatus, 'gis').test(e.detail.path)) {
@@ -171,7 +181,6 @@
 
     for await (const tweet of timelineItems) {
       tweet.classList.add(xitemDom);
-      await new Promise(resolve => setTimeout(resolve, 1000));
 
       // 広告
       for (const ad of twAdWords) {
@@ -181,11 +190,6 @@
           break;
         }
       }
-
-      // もっと見る
-      const cssStylus = 'article div.text-body > button';
-      const post = tweet.querySelector(cssStylus);
-      isNuN(post) ? '' : post.click();
 
       if (!tweet.classList.contains(xitemRem)) {
         const words = isNuN(abc) ? [] : abc.hideword;
@@ -205,11 +209,15 @@
   const twPath = async (e, nodeMain) => {
     await new Promise(resolve => setTimeout(resolve, waitTime));
     await removeElements(e);
+    // もっと見る さらに表示
+    scheduleScan();
 
     // Mutation Observer
     const config = { 'attributes': false, 'childList': true, 'subtree': true };
     twMutationManager = new MutationObserver(async () => {
       await removeElements(e);
+      // もっと見る さらに表示
+      scheduleScan();
     });
     twMutationManager.observe(nodeMain, config);
   };
