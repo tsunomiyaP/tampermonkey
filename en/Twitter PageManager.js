@@ -23,7 +23,6 @@
   const twAdWords = ['からの広告'].join(',');
   const xitemDom = 'stayofItem';
   const xitemRem = 'removeItem';
-  const regStatus = '/status/';
   const abc = JSON.parse(window.sessionStorage.getItem('ABC')) || null;
   // 可変数
   let twMutationManager;
@@ -183,45 +182,30 @@
       }
     }, 300);
   };
-  const removeElements = async (e) => {
-    let timelineItems = null;
-    if (new RegExp(regStatus, 'gis').test(e.detail.path)) {
-      timelineItems = document.querySelectorAll(twColumns + ':not(.stayofItem)');
-    } else {
-      timelineItems = document.querySelectorAll(twColumns + ':not(.stayofItem)');
-    }
-    console.log('tweet item length > ', timelineItems.length);
+  const scheduleRemWords = () => {
+    // post remove
+    setTimeout(() => {
+      const words = isNuN(abc) ? [] : abc.hideword.join(',');
+      const regWord = new RegExp(words, 'gis');
+      const nodes = document.querySelectorAll(twColumns + ':not(:has(' + xitemDom + '))');
 
-    for await (const tweet of timelineItems) {
-      tweet.classList.add(xitemDom);
-
-      if (!tweet.classList.contains(xitemRem)) {
-        const words = isNuN(abc) ? [] : abc.hideword;
-        // 非表示対象文字列
-        for (const word of words) {
-          const regWord = new RegExp(word, 'gis');
-          if (regWord.test(tweet.textContent)) {
-            console.log([word, tweet.textContent]);
-            // tweet.style.setProperty('display', 'none', 'important');
-            tweet.classList.add(xitemRem);
-            break;
-          }
-        }
+      for (const el of nodes) {
+        if (!el) { continue; }
+        if (regWord.test(el.textContent)) { el.classList.add(xitemRem); break; }
       }
-    }
+    }, 300);
   };
   const twPath = async (e, nodeMain) => {
     await new Promise(resolve => setTimeout(resolve, waitTime));
-    await removeElements(e);
 
+    scheduleRemWords();
     scheduleEverMore();
     scheduleAdWords();
 
     // Mutation Observer
     const config = { 'attributes': false, 'childList': true, 'subtree': true };
     twMutationManager = new MutationObserver(async () => {
-      await removeElements(e);
-
+      scheduleRemWords();
       scheduleEverMore();
       scheduleAdWords();
     });
