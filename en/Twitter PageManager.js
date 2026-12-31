@@ -19,13 +19,12 @@
   // 変数宣言
   const waitTime = 1000;
   /* eslint-disable no-unused-vars */
-  const twMain = 'main[role="main" i]';
-  const twColumns = 'div[data-testid="cellInnerDiv" i]';
+  const twMain = 'main';
+  const twColumns = ':is([data-testid="tweet" i], li[data-key^="tweet-" i], div[data-testid="cellInnerDiv" i])';
   const twPost = 'section[aria-labelledby^="accessible-list-" i] > div[aria-label*="会話" i]';
+  const twAdPost = ['広告', '詳細はこちら'];
   const xitemDom = 'stayofItem';
   const xitemRem = 'removeItem';
-  const remReTweet = 'span[data-testid="socialContext" i]';
-  const remAd = 'div[data-testid="tweet" i] div[class="css-g5y9jx r-zl2h9q" i] *[dir="ltr" i] > span';
   const regStatus = '/status/';
   const abc = JSON.parse(window.sessionStorage.getItem('ABC')) || null;
   // 可変数
@@ -35,76 +34,30 @@
   // ==========================================================
   // stylus: beforebegin, afterbegin, beforeend, afterend
   let appendStylus = '';
-  appendStylus += 'header[role="banner" i], [data-testid="TopNavBar" i], [role="dialog" i], [aria-modal="true" i], [role="menu" i], [role="listbox" i] { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; box-shadow: none !important; text-shadow: none !important; } ';
-  appendStylus += '[data-testid="tweet" i], [role="button" i] { transition: none !important; animation: none !important; } ';
-  appendStylus += '[data-testid="tweet" i] { overflow-anchor: auto !important; transform: translateZ(0) !important; } ';
-  appendStylus += '[data-testid="tweetPhoto" i], [data-testid="tweetPhoto" i] img, [data-testid="videoPlayer" i], [data-testid="card.wrapper" i] { max-height: 80vh !important; } ';
+  /* AI generator */
+  appendStylus += ':is(header[role="banner" i], [data-testid="TopNavBar" i], [role="dialog" i], [aria-modal="true" i], [role="menu" i], [role="listbox" i]) { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; box-shadow: none !important; text-shadow: none !important; } ';
 
-  appendStylus += 'div[data-testid="cellInnerDiv" i] .r-1867qdf { border-radius: 0px !important; } ';
-  appendStylus += 'form[aria-label="検索" i] > div > div.r-sdzlij { border-bottom-left-radius: 0px !important; border-bottom-right-radius: 0px !important; border-top-left-radius: 0px !important; border-top-right-radius: 0px !important; } ';
+  appendStylus += ':is([data-testid="tweet" i], li[data-key^="tweet-" i], div[data-testid="cellInnerDiv" i], [role="button" i], a[role="link" i]) { transition: none !important; transition-duration: 0s !important; animation: none !important; animation-duration: 0s !important; } ';
 
-  // div[aria-label="ホームタイムライン" i] > div[class="css-g5y9jx r-14lw9ot r-184en5c" i] div[class="css-g5y9jx r-18u37iz r-184en5c" i]
-  appendStylus += 'div[aria-label*="タイムライン" i] > div[class="css-g5y9jx r-14lw9ot r-184en5c" i] { display: none !important; transition-duration: 0s !important; animation-duration: 0s !important; } ';
-  appendStylus += 'div[data-testid="cellInnerDiv" i] div:has(> div[data-testid="Tweet-User-Avatar" i]) { display: none !important; transition-duration: 0s !important; animation-duration: 0s !important; } ';
+  appendStylus += ':is(li[data-key^="tweet-" i], li[data-key^="tweet-" i] > div, article[data-testid="tweet" i], [data-testid="tweetPhoto" i], [data-testid="card.wrapper" i], form[role="search" i], form[role="search" i] > div, form[role="search" i] input, [role="search" i], [role="search" i] > div, [role="search" i] input) { border-radius: 0 !important; } ';
 
-  appendStylus += 'img[src*="twimg.com/emoji" i] { display: none !important; } ';
-  appendStylus += 'div[data-testid="cellInnerDiv" i]:has(article div[data-testid="User-Name" i] + div svg + div button[data-testid="caret" i]), div[data-testid="cellInnerDiv" i]:has(article a[href*="twclid=" i]) { display: none !important; } ';
-  appendStylus += 'a[href*="/grok.com/" i], div[data-testid="GrokDrawer" i], button[aria-label*="Grok" i], aside[aria-label="Grok" i], aside[aria-label*="Premium" i], button[aria-label="プロフィールの要約" i], button[aria-label="チャット" i] { display: none !important; } ';
-  // menu item status 最新
-  appendStylus += 'div[role="group" i] div[role="menu" i]:has(div[data-testid="Dropdown" i] > div > div[class="css-146c3p1 r-bcqeeo r-1ttztb7 r-qvutc0 r-1tl8opc r-a023e6 r-rjixqe r-16dba41" i]) { display: none !important; } ';
-  appendStylus += 'div[role="menu" i] div[role="group" i]:has(div[data-testid="sheetDialog" i]) { display: none !important; } ';
-  // ext area stylus
-  appendStylus += 'div[aria-label="トレンド" i] > div > div:not(:has(form[aria-label="検索" i])) { display: none !important; } ';
-  const morelinks = [
-    'div[data-testid="TopNavBar" i] a[href="/i/premium_sign_up" i]',
-    'nav[role="navigation" i] > a[href$="/i/grok" i]',
-    'div[role="dialog" i] div:has(> a[href$="/i/grok" i])',
-    'nav[role="navigation" i] > a[href$="/communities" i]',
-    'div[role="dialog" i] div:has(> a[href$="/communities" i])',
-    'nav[role="navigation" i] > a[href$="/i/premium_sign_up" i]',
-    'div[role="dialog" i] div:has(> a[href$="/i/premium_sign_up" i])',
-    'nav[role="navigation" i] > a[href$="/i/verified-orgs-signup" i]',
-    'div[role="dialog" i] div:has(> a[href$="/i/verified-orgs-signup" i])',
-    'nav[role="navigation" i] > a[href$="/jobs" i]',
-    'div[role="dialog" i] div:has(> a[href$="/jobs" i])',
-    'nav[role="navigation" i] > a[href$="/i/jf/creators/studio" i]',
-    'div[role="dialog" i] div:has(> a[href$="/i/jf/creators/studio" i])',
-    'nav[role="navigation" i] > a[href$="/i/chat" i]',
-    'div[role="dialog" i] div:has(> a[href$="/i/chat" i])',
-    'nav[role="navigation" i] > a[href$="/i/monetization" i]',
-    'div[role="dialog" i] div:has(> a[href$="/i/monetization" i])',
-    'nav[role="navigation" i] > a[href$="/i/connect_people" i]',
-    'div[role="dialog" i] div:has(> a[href$="/i/connect_people" i])',
-    'nav[role="navigation" i] > a[href*="/i/calls" i]',
-    'div[role="dialog" i] div:has(> a[href*="/i/calls" i])',
-    'nav[role="navigation" i] > a[href*="/compose/articles" i]',
-    'div[role="dialog" i] div:has(> a[href*="/compose/articles" i])',
+  appendStylus += ':is(li[data-key^="tweet-" i], div[data-testid="cellInnerDiv" i]):has(:is(a[href*="twclid=" i], [data-testid="placementTracking" i])) { display: none !important; } ';
 
-    'div[role="menu" i] div[data-testid="Dropdown" i] a[href$="/i/premium_sign_up" i]',
-    'div[role="dialog" i] div:has(> a[href$="/i/premium_sign_up" i])',
-    'div[role="menu" i] div[data-testid="Dropdown" i] a[href$="/i/verified-orgs-signup" i]',
-    'div[role="dialog" i] div:has(> a[href$="/i/verified-orgs-signup" i])',
-    'div[role="menu" i] div[data-testid="Dropdown" i] a[href$="/i/jf/creators/studio" i]',
-    'div[role="dialog" i] div:has(> a[href$="/i/jf/creators/studio" i])',
-    'div[role="menu" i] div[data-testid="Dropdown" i] a[href*="ads.x.com/" i]',
-    'div[role="dialog" i] div:has(> a[href*="ads.x.com/" i])'
-  ].join(',');
-  appendStylus += morelinks + ' { display: none !important; } ';
-  appendStylus += 'header[role="banner" i] div:has(> div > button[aria-label="アカウントメニュー" i]) { display: none !important; } ';
-  // おすすめ
-  appendStylus += 'div:is([aria-label^="タイムライン: " i]:not(:is([aria-label*="通知" i], [aria-label*="フォロー" i], [aria-label*="フォロワー" i], [aria-label*="ミュート" i], [aria-label*="ブロック" i], [aria-label*="リスト" i])), [aria-label$="さんのポスト" i]) > div > div[data-testid="cellInnerDiv" i]:not(:has(:is(article[data-testid="tweet" i], div[data-testid="trend" i], li[role="listitem" i]))) { display : none !important; } ';
-  // トレンドタブ：話題を検索 pc
-  appendStylus += 'div[aria-label="ホームタイムライン" i] > div:has(div[role="presentation" i] > a[href$="/for_you" i][aria-selected="true" i]) ~ div:has(div[aria-label="タイムライン: 話題を検索" i]) { display: none !important; } ';
-  // トレンドタブ：話題を検索 mobile
-  appendStylus += 'div#react-root > div > div > div#layers:has(div[role="presentation" i] > a[href$="/for_you" i][aria-selected="true" i]) ~ div[dir="ltr" i]:has(div[aria-label="タイムライン: 話題を検索" i]) { display: none !important; } ';
-  appendStylus += 'div[aria-label="ホームタイムライン" i] > div div[role="presentation" i] > a[href$="/news" i] { display: none !important; } ';
-  appendStylus += 'div[aria-label="ホームタイムライン" i] > div div[role="presentation" i] > a[href$="/sports" i] { display: none !important; } ';
-  appendStylus += 'div[aria-label="ホームタイムライン" i] > div div[role="presentation" i] > a[href$="/entertainment" i] { display: none !important; } ';
-  // navigation:
-  appendStylus += 'nav[role="navigation" i] > a[href$="/i/grok" i], div[role="dialog" i] div:has(> a[href$="/i/grok" i]), nav[role="navigation" i] > a[href$="/communities" i], div[role="dialog" i] div:has(> a[href$="/communities" i]), nav[role="navigation" i] > a[href$="/i/premium_sign_up" i], div[role="dialog" i] div:has(> a[href$="/i/premium_sign_up" i]), nav[role="navigation" i] > a[href$="/i/verified-orgs-signup" i], div[role="dialog" i] div:has(> a[href$="/i/verified-orgs-signup" i]), nav[role="navigation" i] > a[href$="/jobs" i], div[role="dialog" i] div:has(> a[href$="/jobs" i]), nav[role="navigation" i] > a[href$="/i/jf/creators/studio" i], div[role="dialog" i] div:has(> a[href$="/i/jf/creators/studio" i]), nav[role="navigation" i] > a[href$="/i/chat" i], div[role="dialog" i] div:has(> a[href$="/i/chat" i]), nav[role="navigation" i] > a[href$="/i/monetization" i], div[role="dialog" i] div:has(> a[href$="/i/monetization" i]), nav[role="navigation" i] > a[href$="/i/connect_people" i], div[role="dialog" i] div:has(> a[href$="/i/connect_people" i]), div[role="menu" i] div[data-testid="Dropdown" i] a[href$="/i/premium_sign_up" i], div[role="dialog" i] div:has(> a[href$="/i/premium_sign_up" i]), div[role="menu" i] div[data-testid="Dropdown" i] a[href$="/i/verified-orgs-signup" i], div[role="dialog" i] div:has(> a[href$="/i/verified-orgs-signup" i]), div[role="menu" i] div[data-testid="Dropdown" i] a[href$="/i/jf/creators/studio" i], div[role="dialog" i] div:has(> a[href$="/i/jf/creators/studio" i]), div[role="menu" i] div[data-testid="Dropdown" i] a[href*="ads.x.com/" i], div[role="dialog" i] div:has(> a[href*="ads.x.com/" i]) { display: none !important; }';
-  // tweet hide
-  appendStylus += 'div[data-testid="cellInnerDiv" i].removeItem { height: 0px !important; min-height: 0px !important; max-height: 0px !important; overflow: hidden !important; padding-top: 0px !important; padding-bottom: 0px !important; margin-top: 0px !important; margin-bottom: 0px !important; border: none !important; visibility: hidden !important; } ';
-  appendStylus += 'div[data-testid="cellInnerDiv" i]:has(span[data-testid="socialContext" i]) { display: none !important; } ';
+  appendStylus += ':is(a[href*="/grok.com/" i], a[href$="/i/grok" i], a[href$="/communities" i], a[href$="/i/premium_sign_up" i], a[href*="/i/verified-orgs" i], a[href*="business" i]:is(a, [role="menuitem" i]), a[href$="/jobs" i], a[href$="/i/jf/creators/studio" i], a[href$="/i/chat" i], a[href$="/i/monetization" i], a[href$="/i/connect_people" i], a[href*="/i/calls" i], a[href*="/compose/articles" i], a[href*="/i/spaces" i], a[href*="/spaces/" i], a[href*="ads.x.com/" i], [data-testid="GrokDrawer" i], [data-testid*="Space" i][role="menuitem" i], [aria-label*="スペース" i]:is(a, button, [role="menuitem" i]), [aria-label*="Space" i]:is(a, button, [role="menuitem" i]), [aria-label*="ビジネス" i]:is(a, button, [role="menuitem" i], div[role="menuitem" i]), [aria-label*="Business" i]:is(a, button, [role="menuitem" i], div[role="menuitem" i]), aside[aria-label="Grok" i], aside[aria-label*="Premium" i], img[src*="twimg.com/emoji" i]) { display: none !important; } ';
+  /* ナビゲーションやダイアログ内で不要リンクを包む行・コンテナごと潰す場合 */
+  appendStylus += ':is(nav[role="navigation" i], [role="menu" i], [role="dialog" i]):is(div:has(> a[href$="/i/grok" i]), div:has(> a[href$="/communities" i]), div:has(> a[href$="/i/premium_sign_up" i]), div:has(> a[href*="/i/verified-orgs" i]), div:has(> a[href*="business" i]), div:has(> a[href$="/jobs" i]), div:has(> a[href$="/i/jf/creators/studio" i]), div:has(> a[href$="/i/chat" i]), div:has(> a[href$="/i/monetization" i]), div:has(> a[href$="/i/connect_people" i]), div:has(> a[href*="/i/calls" i]), div:has(> a[href*="/compose/articles" i]), div:has(> a[href*="/i/spaces" i]), div:has(> a[href*="/spaces/" i]), div:has(> a[href*="ads.x.com/" i]), div:has(> :is(a, button, div)[role="menuitem" i][aria-label*="スペース" i]), div:has(> :is(a, button, div)[role="menuitem" i][aria-label*="ビジネス" i]), div:has(> :is(a, button, div)[role="menuitem" i][aria-label*="Business" i])) { height: 0 !important; min-height: 0 !important; max-height: 0 !important; overflow: hidden !important; padding-top: 0 !important; padding-bottom: 0 !important; margin-top: 0 !important; margin-bottom: 0 !important; border: none !important; visibility: hidden !important; } ';
+
+  appendStylus += ':is([data-testid="sidebarColumn" i], aside):not(:is(header[role="banner" i], header[role="banner" i] *, nav[role="navigation" i], nav[role="navigation" i] *)):not(:has(:is(form[role="search" i], [role="search" i], input[type="search" i], [data-testid="SearchBox_Search_Input" i]))) { display: none !important; } ';
+  /* 右サイドバー内で検索ボックスを含むブロックの「後ろに続く兄弟要素」をすべて非表示 */
+  appendStylus += ':is([data-testid="sidebarColumn" i], aside):not(:is(header[role="banner" i], header[role="banner" i] *, nav[role="navigation" i], nav[role="navigation" i] *)) :is(div, section):has(:is(form[role="search" i], [role="search" i], input[type="search" i], [data-testid="SearchBox_Search_Input" i])) ~ :is(div, section, aside, nav, footer) { display: none !important; } ';
+
+  appendStylus += ':is(li[data-key^="tweet-" i], div[data-testid="cellInnerDiv" i]):has([data-testid="socialContext" i]) { height: 0 !important; min-height: 0 !important; max-height: 0 !important; overflow: hidden !important; padding-top: 0 !important; padding-bottom: 0 !important; margin-top: 0 !important; margin-bottom: 0 !important; border: none !important; visibility: hidden !important; } ';
+
+  appendStylus += 'li[data-key^="promoted-tweet-" i] { height: 0 !important; min-height: 0 !important; max-height: 0 !important; overflow: hidden !important; padding-top: 0 !important; padding-bottom: 0 !important; margin-top: 0 !important; margin-bottom: 0 !important; border: none !important; visibility: hidden !important; } ';
+  /* AI generator end */
+
+  /* tweet hide */
+  appendStylus += ':is([data-testid="tweet" i], li[data-key^="tweet-" i], div[data-testid="cellInnerDiv" i]).removeItem { height: 0px !important; min-height: 0px !important; max-height: 0px !important; overflow: hidden !important; padding-top: 0px !important; padding-bottom: 0px !important; margin-top: 0px !important; margin-bottom: 0px !important; border: none !important; visibility: hidden !important; } ';
 
   const stylusElem = document.createElement('style');
   stylusElem.id = 'stylusElemPage';
@@ -222,8 +175,10 @@
 
     for await (const tweet of timelineItems) {
       tweet.classList.add(xitemDom);
-      // もっと見るクリック
-      // isNuN(tweet.querySelector('button[data-testid="tweet-text-show-more-link" i]')) ? '' : tweet.querySelector('button[data-testid="tweet-text-show-more-link" i]').click();
+
+      // もっと見る
+      const cssStylus = 'article > div > div > div > button';
+      isNuN(tweet.querySelector(cssStylus)) ? '' : tweet.querySelector(cssStylus).textContent !== 'さらに表示' ? '' : tweet.querySelector(cssStylus).click();
 
       if (!tweet.classList.contains(xitemRem)) {
         const words = isNuN(abc) ? [] : abc.hideword;
