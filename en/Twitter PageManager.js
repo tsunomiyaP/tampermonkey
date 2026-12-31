@@ -18,17 +18,14 @@
   // ==========================================================
   // 変数宣言
   const waitTime = 1000;
-  /* eslint-disable no-unused-vars */
   const twMain = 'main';
   const twColumns = ':is([data-testid="tweet" i], li[data-key^="tweet-" i], div[data-testid="cellInnerDiv" i])';
-  const twPost = 'section[aria-labelledby^="accessible-list-" i] > div[aria-label*="会話" i]';
-  const twAdPost = ['広告', '詳細はこちら'];
   const xitemDom = 'stayofItem';
   const xitemRem = 'removeItem';
   const regStatus = '/status/';
   const abc = JSON.parse(window.sessionStorage.getItem('ABC')) || null;
   // 可変数
-  let twMutationManager, newest = false;
+  let twMutationManager;
   let oldUrl = '';
   let label = ''; // 現在のタブ
   // ==========================================================
@@ -197,9 +194,6 @@
   };
   const twPath = async (e, nodeMain) => {
     await new Promise(resolve => setTimeout(resolve, waitTime));
-
-    // 現在のタブの状態変化が「最新」ではないことを格納
-    newest = false;
     await removeElements(e);
 
     // Mutation Observer
