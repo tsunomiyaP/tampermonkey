@@ -20,7 +20,7 @@
   const waitTime = 1000;
   const twMain = 'main';
   const twColumns = ':is([data-testid="tweet" i], li[data-key^="tweet-" i], div[data-testid="cellInnerDiv" i])';
-  const twAdWords = ['からの広告'].join(',');
+  const twAdWords = ['からの広告'].join('|');
   const xitemDom = 'stayofItem';
   const xitemRem = 'removeItem';
   const abc = JSON.parse(window.sessionStorage.getItem('ABC')) || null;
@@ -185,7 +185,7 @@
   const scheduleRemWords = () => {
     // post remove
     setTimeout(() => {
-      const words = isNuN(abc) ? [] : abc.hideword.join(',');
+      const words = isNuN(abc) ? [] : abc.hideword.join('|');
       const regWord = new RegExp(words, 'gis');
       const nodes = document.querySelectorAll(twColumns + ':not(:has(' + xitemDom + '))');
 
