@@ -162,7 +162,7 @@
   const scheduleEverMore = () => {
     // もっと見る さらに表示
     setTimeout(() => {
-      const nodes = document.querySelectorAll('button[type="button" i]');
+      const nodes = document.querySelectorAll('article:not(:has(> [class*="@container/post" i])) button[type="button" i]');
 
       for (const el of nodes) {
         if (!el) { continue; }
