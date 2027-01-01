@@ -159,20 +159,21 @@
     return false;
   };
 
-  const scheduleEverMore = () => {
+  const scheduleEverMore = () => new Promise((resolve) => {
     // もっと見る さらに表示
-    setTimeout(() => {
+    setTimeout(async () => {
       const nodes = document.querySelectorAll('article:not(:has(> [class*="@container/post" i])) button[type="button" i]');
 
       for (const el of nodes) {
         if (!el) { continue; }
         if (el.textContent == 'さらに表示') { el.click(); }
       }
+      resolve();
     }, 300);
-  };
-  const scheduleAdWords = () => {
+  });
+  const scheduleAdWords = () => new Promise((resolve) => {
     // 広告
-    setTimeout(() => {
+    setTimeout(async () => {
       const regWord = new RegExp(twAdWords, 'gis');
       const nodes = document.querySelectorAll(twColumns);
 
@@ -180,11 +181,12 @@
         if (!el) { continue; }
         if (regWord.test(el.textContent)) { el.classList.add(xitemRem); break; }
       }
+      resolve();
     }, 300);
-  };
-  const scheduleRemWords = () => {
+  });
+  const scheduleRemWords = () => new Promise((resolve) => {
     // post remove
-    setTimeout(() => {
+    setTimeout(async () => {
       const words = isNuN(abc) ? [] : abc.hideword.join('|');
       const regWord = new RegExp(words, 'gis');
       const nodes = document.querySelectorAll(twColumns + ':not(:has(' + xitemDom + '))');
@@ -193,21 +195,20 @@
         if (!el) { continue; }
         if (regWord.test(el.textContent)) { el.classList.add(xitemRem); break; }
       }
+      resolve();
     }, 300);
-  };
+  });
   const twPath = async (e, nodeMain) => {
-    await new Promise(resolve => setTimeout(resolve, waitTime));
-
-    scheduleRemWords();
-    scheduleEverMore();
-    scheduleAdWords();
+    await scheduleEverMore();
+    await scheduleAdWords();
+    await scheduleRemWords();
 
     // Mutation Observer
     const config = { 'attributes': false, 'childList': true, 'subtree': true };
     twMutationManager = new MutationObserver(async () => {
-      scheduleRemWords();
-      scheduleEverMore();
-      scheduleAdWords();
+      await scheduleEverMore();
+      await scheduleAdWords();
+      await scheduleRemWords();
     });
     twMutationManager.observe(nodeMain, config);
   };
@@ -232,6 +233,7 @@
       if (!isNuN(twMutationManager)) { twMutationManager.disconnect(); }
 
       const nodeMain = await waitQuerySelector(twMain);
+      await new Promise(resolve => setTimeout(resolve, waitTime));
       await twPath(e, nodeMain);
     }
   });
