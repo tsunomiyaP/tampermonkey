@@ -145,16 +145,15 @@
       'ライ[・|\\s]*ガリレイ|Rai Galilei|@RaiGalilei',
 
       // other groups nijisanji
-      '^にじさんじ|^nijisanji|nijisanji_en|nijisanji(\\s)*en',
-      '#(にじ(さんじ)*|NIJI(SANJI)*)',
+      '[#]*にじ(さんじ)*|niji(sanji)*',
       'ハピトリ|メイフ|SMC|チューリップ組|エデン組|3skm|oriens|dytica|cellmates|セルメイツ',
       'chronoir|くろのわ|くろなん',
       'rof[-|\\s]*mao|ろふまお',
       'ヴォルタクション|voltaction',
       'VΔLZ|ヴァルツ|ばるつ|VALZ',
       '七次元生徒会|seitokai_07',
-      'にじ(さんじ)*バス(ターズ)*',
       'あるてぃめっとくりえいたーず|@Ultimate_Creators',
+      'にじ(さんじ)*バス(ターズ)*|にじさんじ学院',
 
       // others vtuber
       '佃煮(\\s)*のりお|犬山(\\s)*たまき|norioo_|noriopro',
