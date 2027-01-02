@@ -158,6 +158,16 @@
     }
     return false;
   };
+  // eslint-disable-next-line no-unused-vars
+  const appendClassName = (name) => {
+    const appendClass = '.' + name;
+    return appendClass;
+  };
+  // eslint-disable-next-line no-unused-vars
+  const appendIdName = (name) => {
+    const appendId = '#' + name;
+    return appendId;
+  };
 
   const scheduleEverMore = () => new Promise((resolve) => {
     // もっと見る さらに表示
@@ -189,7 +199,7 @@
     setTimeout(async () => {
       const words = isNuN(abc) ? [] : abc.hideword.join('|');
       const regWord = new RegExp(words, 'gis');
-      const nodes = document.querySelectorAll(twColumns + ':not(:has(' + xitemDom + '))');
+      const nodes = document.querySelectorAll(twColumns + ':not(' + appendClassName(xitemDom) + ')');
 
       for (const el of nodes) {
         if (!el) { continue; }
