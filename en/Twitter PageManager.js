@@ -48,11 +48,11 @@
 
   appendStylus += ':is(li[data-key^="tweet-" i], div[data-testid="cellInnerDiv" i]):has([data-testid="socialContext" i]) { height: 0 !important; min-height: 0 !important; max-height: 0 !important; overflow: hidden !important; padding-top: 0 !important; padding-bottom: 0 !important; margin-top: 0 !important; margin-bottom: 0 !important; border: none !important; visibility: hidden !important; } ';
 
-  appendStylus += '  li[data-key^="promoted-tweet-" i], li[data-key^="tweetdetailrelatedtweets" i], div[data-media-upload-dropzone], div[data-slot="xds-dock-window" i]:has(> button[aria-label*="grok" i]), div[class*="@container" i] button[aria-label="このポストを説明する" i] { height: 0 !important; min-height: 0 !important; max-height: 0 !important; overflow: hidden !important; padding-top: 0 !important; padding-bottom: 0 !important; margin-top: 0 !important; margin-bottom: 0 !important; border: none !important; visibility: hidden !important; } ';
+  appendStylus += 'li[data-key^="promoted-tweet-" i], li[data-key^="tweetdetailrelatedtweets" i], div[data-media-upload-dropzone], div[data-slot="xds-dock-window" i]:has(> button[aria-label*="grok" i]), div[class*="@container" i] button[aria-label="このポストを説明する" i] { height: 0 !important; min-height: 0 !important; max-height: 0 !important; overflow: hidden !important; padding-top: 0 !important; padding-bottom: 0 !important; margin-top: 0 !important; margin-bottom: 0 !important; border: none !important; visibility: hidden !important; } ';
   /* AI generator end */
 
   /* tweet hide */
-  appendStylus += ':is([data-testid="tweet" i], li[data-key^="tweet-" i], div[data-testid="cellInnerDiv" i]).removeItem { height: 0px !important; min-height: 0px !important; max-height: 0px !important; overflow: hidden !important; padding-top: 0px !important; padding-bottom: 0px !important; margin-top: 0px !important; margin-bottom: 0px !important; border: none !important; visibility: hidden !important; } ';
+  appendStylus += twColumns + '.removeItem { height: 0px !important; min-height: 0px !important; max-height: 0px !important; overflow: hidden !important; padding-top: 0px !important; padding-bottom: 0px !important; margin-top: 0px !important; margin-bottom: 0px !important; border: none !important; visibility: hidden !important; } ';
 
   const stylusElem = document.createElement('style');
   stylusElem.id = 'stylusElemPage';
@@ -203,6 +203,7 @@
 
       for (const el of nodes) {
         if (!el) { continue; }
+        el.classList.add(xitemDom);
         if (regWord.test(el.textContent)) { el.classList.add(xitemRem); break; }
       }
       resolve();

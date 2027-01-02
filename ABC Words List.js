@@ -51,9 +51,6 @@
 
       // other groups
       'ホロスタ(ーズ)*|holostar(s)*|スタこれ',
-      'uproar|tempus|armis',
-      // 敬称略
-      '(?=.*(holo|ホロ))(?=.*(みやび|イヅル|アルさん|りっか|天真|ロベル|オウガ|封魔|烏有|燐央).*)',
 
       // nijisanji jp
       '渋谷(\\s)*ハジメ|渋谷ハジメ|@ShibuyaHajime',
